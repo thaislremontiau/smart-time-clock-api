@@ -1,7 +1,7 @@
 package com.smart_time_clock_api.entities;
 
 import java.io.Serializable;
-import java.sql.Date;
+import java.time.Instant;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
@@ -25,15 +25,15 @@ public class Employer implements Serializable {
     private Long id;
     private String abn;
     private String name;
-    private Date createdAt;
-    private Date updatedAt;
+    private Instant createdAt;
+    private Instant updatedAt;
     private List<Employee> employee;
 
     public Employer() {
     }
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long getId() {
         return id;
     }
@@ -61,20 +61,20 @@ public class Employer implements Serializable {
     }
 
     @Column(name = "created_at_employer", nullable = false)
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(Date createdAt) {
+    public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
     @Column(name = "updated_at_employer", nullable = false)
-    public Date getUpdatedAt() {
+    public Instant getUpdatedAt() {
         return updatedAt;
     }
 
-    public void setUpdatedAt(Date updatedAt) {
+    public void setUpdatedAt(Instant updatedAt) {
         this.updatedAt = updatedAt;
     }
 
@@ -89,14 +89,14 @@ public class Employer implements Serializable {
 
     @PreUpdate
     public void preUpdate() {
-        this.updatedAt = new Date(System.currentTimeMillis());
+        this.updatedAt = Instant.now();
     }
 
     @PrePersist
     public void prePersist() {
-        final Date atualDate = new Date(System.currentTimeMillis());
-        createdAt = atualDate;
-        updatedAt = atualDate;
+        final Instant atual = Instant.now();
+        createdAt = atual;
+        updatedAt = atual;
     }
 
     @Override
