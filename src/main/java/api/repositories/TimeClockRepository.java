@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.smart_time_clock_api.entities.TimeClock;
+import api.entities.TimeClock;
 
 @Transactional(readOnly = true)
 @jakarta.persistence.NamedQueries({

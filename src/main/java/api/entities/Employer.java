@@ -1,4 +1,4 @@
-package com.smart_time_clock_api.entities;
+package api.entities;
 
 import java.io.Serializable;
 import java.time.Instant;

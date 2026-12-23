@@ -1,12 +1,11 @@
-package com.smart_time_clock_api.entities;
+package api.entities;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
-import com.smart_time_clock_api.enums.ProfileEnum;
-
+import api.enums.ProfileEnum;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

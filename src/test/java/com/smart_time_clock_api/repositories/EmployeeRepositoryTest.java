@@ -10,10 +10,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import com.smart_time_clock_api.entities.Employee;
-import com.smart_time_clock_api.entities.Employer;
-import com.smart_time_clock_api.enums.ProfileEnum;
-
+import api.entities.Employee;
+import api.entities.Employer;
+import api.enums.ProfileEnum;
 import api.repositories.EmployeeRepository;
 import api.repositories.EmployerRepository;
 import api.utils.PasswordUtils;

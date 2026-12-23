@@ -1,4 +1,4 @@
-package com.smart_time_clock_api.enums;
+package api.enums;
 
 public enum TypeEnum {
     CLOCK_IN,

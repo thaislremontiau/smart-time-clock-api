@@ -1,9 +1,8 @@
-package com.smart_time_clock_api.entities;
+package api.entities;
 
 import java.time.Instant;
 
-import com.smart_time_clock_api.enums.TypeEnum;
-
+import api.enums.TypeEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

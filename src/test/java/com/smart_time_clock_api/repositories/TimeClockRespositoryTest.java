@@ -15,12 +15,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
 
-import com.smart_time_clock_api.entities.Employee;
-import com.smart_time_clock_api.entities.Employer;
-import com.smart_time_clock_api.entities.TimeClock;
-import com.smart_time_clock_api.enums.ProfileEnum;
-import com.smart_time_clock_api.enums.TypeEnum;
-
+import api.entities.Employee;
+import api.entities.Employer;
+import api.entities.TimeClock;
+import api.enums.ProfileEnum;
+import api.enums.TypeEnum;
 import api.repositories.EmployeeRepository;
 import api.repositories.EmployerRepository;
 import api.repositories.TimeClockRepository;
