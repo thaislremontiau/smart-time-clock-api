@@ -98,30 +98,30 @@ public class Employee implements java.io.Serializable {
     }
 
     @Column(name = "hours_worked_employee", nullable = true)
-    public Float getQtdHorasTrabalhoDia() {
+    public Float getHoursWorked() {
         return hoursWorked;
     }
 
     @Transient
-    public Optional<Float> getQtdHorasTrabalhoDiaOpt() {
+    public Optional<Float> getHoursWorkedOpt() {
         return Optional.ofNullable(hoursWorked);
     }
 
-    public void setQtdHorasTrabalhoDia(Float qtdHorasTrabalhoDia) {
-        this.hoursWorked = qtdHorasTrabalhoDia;
+    public void setHoursWorked(Float hoursWorked) {
+        this.hoursWorked = hoursWorked;
     }
 
     @Column(name = "hours_lunch_employee", nullable = true)
-    public Float getQtdHorasAlmoco() {
+    public Float getHoursLunch() {
         return hoursLunch;
     }
 
     @Transient
-    public Optional<Float> getQtdHorasAlmocoOpt() {
+    public Optional<Float> getHoursLunchOpt() {
         return Optional.ofNullable(hoursLunch);
     }
 
-    public void setQtdHorasAlmoco(Float qtdHorasAlmoco) {
+    public void setHoursLunch(Float qtdHorasAlmoco) {
         this.hoursLunch = qtdHorasAlmoco;
     }
 
