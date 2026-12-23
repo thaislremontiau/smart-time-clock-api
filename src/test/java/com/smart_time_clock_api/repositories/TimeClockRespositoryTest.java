@@ -6,7 +6,6 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.util.List;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +13,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.annotation.Transactional;
 
 import api.SmartTimeClockApiApplication;
 import api.entities.Employee;
@@ -28,6 +28,7 @@ import api.utils.PasswordUtils;
 
 @SpringBootTest(classes = SmartTimeClockApiApplication.class)
 @ActiveProfiles("test")
+@Transactional
 public class TimeClockRespositoryTest {
 
     @Autowired
@@ -52,10 +53,10 @@ public class TimeClockRespositoryTest {
         this.timeClockRepository.save(obterDadosTimeClock(employee));
     }
 
-    @AfterEach
-    public void tearDown() throws Exception {
-        this.timeClockRepository.deleteAll();
-    }
+    // @AfterEach
+    // public void tearDown() throws Exception {
+    // this.timeClockRepository.deleteAll();
+    // }
 
     @Test
     public void testBuscarLancamentosPorFuncionarioId() {

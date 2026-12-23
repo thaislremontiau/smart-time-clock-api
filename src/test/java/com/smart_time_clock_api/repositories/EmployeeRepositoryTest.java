@@ -5,12 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import java.security.NoSuchAlgorithmException;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.annotation.Transactional;
 
 import api.SmartTimeClockApiApplication;
 import api.entities.Employee;
@@ -22,6 +22,7 @@ import api.utils.PasswordUtils;
 
 @SpringBootTest(classes = SmartTimeClockApiApplication.class)
 @ActiveProfiles("test")
+@Transactional
 public class EmployeeRepositoryTest {
 
     @Autowired
@@ -35,51 +36,51 @@ public class EmployeeRepositoryTest {
 
     @BeforeEach
     public void setUp() throws Exception {
-        Employer employer = this.employerRepository.save(getDetailsEmployer());
-        this.funcionarioRepository.save(obterDadosFuncionario(employer));
+        Employer employer = this.employerRepository.save(getEmployerDetails());
+        this.funcionarioRepository.save(getEmployeeDetails(employer));
     }
 
-    @AfterEach
-    public final void tearDown() {
-        this.employerRepository.deleteAll();
-    }
+    // @AfterEach
+    // public final void tearDown() {
+    // this.employerRepository.deleteAll();
+    // }
 
     @Test
-    public void testBuscarFuncionarioPorEmail() {
+    public void testFindEmployeeByEmail() {
         Employee employee = this.funcionarioRepository.findByEmail(EMAIL);
 
         assertEquals(EMAIL, employee.getEmail());
     }
 
     @Test
-    public void testBuscarFuncionarioPorEmployeeId() {
+    public void testFindEmployeeById() {
         Employee employee = this.funcionarioRepository.findByEmployeeId(EMPLOYEE_ID);
 
         assertEquals(EMPLOYEE_ID, employee.getEmployeeId());
     }
 
     @Test
-    public void testBuscarFuncionarioPorEmailEEmployeeId() {
+    public void testFindEmployeeByEmailAndId() {
         Employee employee = this.funcionarioRepository.findByEmployeeIdOrEmail(EMPLOYEE_ID, EMAIL);
 
         assertNotNull(employee);
     }
 
     @Test
-    public void testBuscarFuncionarioPorEmailOuCpfParaEmailInvalido() {
+    public void testFindEmployeeByEmailOrIdForInvalidEmail() {
         Employee employee = this.funcionarioRepository.findByEmployeeIdOrEmail(EMPLOYEE_ID, "email@invalido.com");
 
         assertNotNull(employee);
     }
 
     @Test
-    public void testBuscarFuncionarioPorEmailECpfParaCpfInvalido() {
+    public void testFindEmployeeByEmailOrIdForInvalidId() {
         Employee employee = this.funcionarioRepository.findByEmployeeIdOrEmail("12345678901", EMAIL);
 
         assertNotNull(employee);
     }
 
-    private Employee obterDadosFuncionario(Employer employer) throws NoSuchAlgorithmException {
+    private Employee getEmployeeDetails(Employer employer) throws NoSuchAlgorithmException {
         Employee employee = new Employee();
         employee.setName("Harry");
         employee.setProfile(ProfileEnum.ROLE_USER);
@@ -90,7 +91,7 @@ public class EmployeeRepositoryTest {
         return employee;
     }
 
-    private Employer getDetailsEmployer() {
+    private Employer getEmployerDetails() {
         Employer employer = new Employer();
         employer.setCompanyName("Empresa de exemplo");
         employer.setAbn("51463645000100");

@@ -74,7 +74,7 @@ public class Employee implements java.io.Serializable {
         this.email = email;
     }
 
-    @Column(name = "employee_id", nullable = false)
+    @Column(name = "employee_id", nullable = false, unique = true)
     public String getEmployeeId() {
         return employeeId;
     }
