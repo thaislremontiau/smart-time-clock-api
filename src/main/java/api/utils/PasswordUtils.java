@@ -22,7 +22,7 @@ public class PasswordUtils {
             return password;
         }
 
-        log.info("Gerando hash com o BCrypt.");
+        log.info("Generating hash with BCrypt.");
         BCryptPasswordEncoder bCryptEncoder = new BCryptPasswordEncoder();
         return bCryptEncoder.encode(password);
     }
