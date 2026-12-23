@@ -33,7 +33,7 @@ public class Employee implements java.io.Serializable {
     private String name;
     private String email;
     private String password;
-    private String employeeId;
+    private String employeeId;// personal identification number
     private BigDecimal hourlyRate;
     private Float hoursWorked;
     private Float hoursLunch;
