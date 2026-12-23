@@ -24,7 +24,7 @@ public class Employer implements Serializable {
 
     private Long id;
     private String abn;
-    private String name;
+    private String companyName;
     private Instant createdAt;
     private Instant updatedAt;
     private List<Employee> employee;
@@ -52,12 +52,12 @@ public class Employer implements Serializable {
     }
 
     @Column(name = "name_employer", nullable = false)
-    public String getName() {
-        return name;
+    public String getCompanyName() {
+        return companyName;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setCompanyName(String companyName) {
+        this.companyName = companyName;
     }
 
     @Column(name = "created_at_employer", nullable = false)
@@ -104,9 +104,9 @@ public class Employer implements Serializable {
         return "Employer{" +
                 "id=" + id +
                 ", abn='" + abn + '\'' +
-                ", name='" + name + '\'' +
-                ", createdAt=" + createdAt +
-                ", updatedAt=" + updatedAt +
+                ", company Name='" + companyName + '\'' +
+                ", created At=" + createdAt +
+                ", updated At=" + updatedAt +
                 '}';
     }
 
