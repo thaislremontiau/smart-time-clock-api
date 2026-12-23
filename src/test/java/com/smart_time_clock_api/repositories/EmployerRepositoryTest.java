@@ -10,10 +10,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
+import api.SmartTimeClockApiApplication;
 import api.entities.Employer;
 import api.repositories.EmployerRepository;
 
-@SpringBootTest
+@SpringBootTest(classes = SmartTimeClockApiApplication.class)
 @ActiveProfiles("test")
 public class EmployerRepositoryTest {
 

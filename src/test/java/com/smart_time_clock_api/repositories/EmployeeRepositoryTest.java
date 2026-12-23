@@ -9,7 +9,10 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
+import api.SmartTimeClockApiApplication;
 import api.entities.Employee;
 import api.entities.Employer;
 import api.enums.ProfileEnum;
@@ -17,6 +20,8 @@ import api.repositories.EmployeeRepository;
 import api.repositories.EmployerRepository;
 import api.utils.PasswordUtils;
 
+@SpringBootTest(classes = SmartTimeClockApiApplication.class)
+@ActiveProfiles("test")
 public class EmployeeRepositoryTest {
 
     @Autowired

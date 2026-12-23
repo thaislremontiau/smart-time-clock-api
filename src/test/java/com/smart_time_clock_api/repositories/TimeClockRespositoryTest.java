@@ -15,6 +15,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
 
+import api.SmartTimeClockApiApplication;
 import api.entities.Employee;
 import api.entities.Employer;
 import api.entities.TimeClock;
@@ -25,7 +26,7 @@ import api.repositories.EmployerRepository;
 import api.repositories.TimeClockRepository;
 import api.utils.PasswordUtils;
 
-@SpringBootTest
+@SpringBootTest(classes = SmartTimeClockApiApplication.class)
 @ActiveProfiles("test")
 public class TimeClockRespositoryTest {
 
