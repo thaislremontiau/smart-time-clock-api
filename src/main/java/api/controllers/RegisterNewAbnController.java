@@ -1,3 +1,4 @@
+
 package api.controllers;
 
 import java.security.NoSuchAlgorithmException;
@@ -5,8 +6,8 @@ import java.security.NoSuchAlgorithmException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -31,71 +32,107 @@ public class RegisterNewAbnController {
     private static final Logger log = LoggerFactory.getLogger(RegisterNewAbnController.class);
 
     private final EmployeeService employeeService;
-
     private final EmployerService employerService;
 
-    public RegisterNewAbnController(EmployeeService employeeService, EmployerService employerService) {
+    public RegisterNewAbnController(
+            EmployeeService employeeService,
+            EmployerService employerService) {
+
         this.employeeService = employeeService;
         this.employerService = employerService;
     }
 
     /**
-     * Register a new legal entity in the system ABN.
-     * 
-     * @param RegisterNewAbnDTO
-     * @param result
-     * @return ResponseEntity<Response<RegisterNewAbnDTO>>
-     * @throws NoSuchAlgorithmException
+     * Registers a new company and its administrator.
      */
     @PostMapping
-    public ResponseEntity<Responsee<RegisterNewAbnDTO>> cadastrar(
+    @Transactional(rollbackFor = Exception.class)
+    public ResponseEntity<Responsee<RegisterNewAbnDTO>> create(
             @Valid @RequestBody RegisterNewAbnDTO registerNewAbnDTO,
             BindingResult result) throws NoSuchAlgorithmException {
-        log.info("Registering PJ: {}", registerNewAbnDTO.toString());
-        Responsee<RegisterNewAbnDTO> response = new Responsee<RegisterNewAbnDTO>();
 
-        validadeExistsDetails(registerNewAbnDTO, result);
-        Employer employer = this.convertDtoToCompanyEmployer(registerNewAbnDTO);
-        Employee employee = this.convertDtoToEmployee(registerNewAbnDTO, result);
+        log.info("Registering new employer and administrator.");
 
+        // Validate DTO fields
         if (result.hasErrors()) {
-            log.error("Error validating ABN registration data: {}", result.getAllErrors());
-            result.getAllErrors().forEach(error -> response.getErrors().add(error.getDefaultMessage()));
-            return ResponseEntity.badRequest().body(response);
+            return buildValidationErrorResponse(result);
         }
 
+        // Check for existing records
+        this.validateExistingDetails(registerNewAbnDTO, result);
+
+        if (result.hasErrors()) {
+            return buildValidationErrorResponse(result);
+        }
+
+        // Convert DTO to entities
+        Employer employer = this.convertDtoToCompanyEmployer(registerNewAbnDTO);
+
+        Employee employee = this.convertDtoToEmployee(registerNewAbnDTO);
+
+        // Persist employer and employee
         this.employerService.persists(employer);
+
         employee.setEmployer(employer);
+
         this.employeeService.persists(employee);
 
+        // Build response
+        Responsee<RegisterNewAbnDTO> response = new Responsee<>();
+
         response.setData(this.convertRegisterNewAbnDTO(employee));
+
+        log.info("Employer and administrator registered successfully.");
+
         return ResponseEntity.ok(response);
     }
 
     /**
-     * Verify if the company or employee already exist in the database.
-     * 
-     * @param registerNewAbnDTO
-     * @param result
+     * Builds a response containing validation errors.
      */
-    private void validadeExistsDetails(RegisterNewAbnDTO registerNewAbnDTO, BindingResult result) {
-        this.employerService.findByAbn(registerNewAbnDTO.getAbn())
-                .ifPresent(employer -> result.addError(new ObjectError("employer", "ABN já existente.")));
+    private ResponseEntity<Responsee<RegisterNewAbnDTO>> buildValidationErrorResponse(BindingResult result) {
 
-        this.employeeService.findByEmployeeId(registerNewAbnDTO.getPersonId())
-                .ifPresent(employee -> result.addError(new ObjectError("employee", "Identification already exists.")));
+        Responsee<RegisterNewAbnDTO> response = new Responsee<>();
 
-        this.employeeService.findByEmail(registerNewAbnDTO.getEmail())
-                .ifPresent(employee -> result.addError(new ObjectError("employee", "Email already exists.")));
+        result.getAllErrors().forEach(error -> response.getErrors().add(error.getDefaultMessage()));
+
+        log.warn("Registration rejected. Validation errors: {}", result.getErrorCount());
+
+        return ResponseEntity.badRequest().body(response);
     }
 
     /**
-     * Converte os dados do DTO para empresa.
-     * 
-     * @param registerNewAbnDTO
-     * @return employer
+     * Checks whether the company or employee already exists.
+     */
+    private void validateExistingDetails(
+            RegisterNewAbnDTO registerNewAbnDTO,
+            BindingResult result) {
+
+        this.employerService.findByAbn(registerNewAbnDTO.getAbn())
+                .ifPresent(employer -> result.rejectValue(
+                        "abn",
+                        "abn.duplicate",
+                        "ABN already exists."));
+
+        this.employeeService
+                .findByEmployeeId(registerNewAbnDTO.getPersonId())
+                .ifPresent(employee -> result.rejectValue(
+                        "personId",
+                        "personId.duplicate",
+                        "Identification already exists."));
+
+        this.employeeService.findByEmail(registerNewAbnDTO.getEmail())
+                .ifPresent(employee -> result.rejectValue(
+                        "email",
+                        "email.duplicate",
+                        "Email already exists."));
+    }
+
+    /**
+     * Converts registration DTO data into an employer entity.
      */
     private Employer convertDtoToCompanyEmployer(RegisterNewAbnDTO registerNewAbnDTO) {
+
         Employer employer = new Employer();
         employer.setAbn(registerNewAbnDTO.getAbn());
         employer.setCompanyName(registerNewAbnDTO.getCompanyName());
@@ -104,15 +141,12 @@ public class RegisterNewAbnController {
     }
 
     /**
-     * Convert dto data to employee.
-     * 
-     * @param registerNewAbnDTO
-     * @param result
-     * @return Employee
-     * @throws NoSuchAlgorithmException
+     * Converts registration DTO data into an employee entity.
      */
-    private Employee convertDtoToEmployee(RegisterNewAbnDTO registerNewAbnDTO, BindingResult result)
+    private Employee convertDtoToEmployee(
+            RegisterNewAbnDTO registerNewAbnDTO)
             throws NoSuchAlgorithmException {
+
         Employee employee = new Employee();
         employee.setName(registerNewAbnDTO.getName());
         employee.setEmail(registerNewAbnDTO.getEmail());
@@ -124,18 +158,19 @@ public class RegisterNewAbnController {
     }
 
     /**
-     * Add to DTO employee and employer details.
-     * 
-     * @param employee
-     * @return RegisterNewAbnDTO
+     * Converts employee and employer data into a response DTO.
      */
-    private RegisterNewAbnDTO convertRegisterNewAbnDTO(Employee employee) {
+    private RegisterNewAbnDTO convertRegisterNewAbnDTO(
+            Employee employee) {
+
         RegisterNewAbnDTO registerNewAbnDTO = new RegisterNewAbnDTO();
         registerNewAbnDTO.setId(employee.getId());
         registerNewAbnDTO.setName(employee.getName());
         registerNewAbnDTO.setEmail(employee.getEmail());
         registerNewAbnDTO.setPersonId(employee.getEmployeeId());
+
         registerNewAbnDTO.setCompanyName(employee.getEmployer().getCompanyName());
+
         registerNewAbnDTO.setAbn(employee.getEmployer().getAbn());
 
         return registerNewAbnDTO;

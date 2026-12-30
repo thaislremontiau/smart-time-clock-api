@@ -22,6 +22,8 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import jakarta.persistence.Transient;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "employee")
@@ -56,6 +58,8 @@ public class Employee implements java.io.Serializable {
         this.id = id;
     }
 
+    @NotBlank(message = "Name cannot be empty.")
+    @Size(min = 3, max = 200, message = "Name should contain between 3 and 200 characters.")
     @Column(name = "name_employee", nullable = false)
     public String getName() {
         return name;

@@ -10,6 +10,15 @@ public class TimeClockDTO {
     private String description;
     private String address;
     private Long employeeId;
+    private String location;
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
 
     public TimeClockDTO() {
     }

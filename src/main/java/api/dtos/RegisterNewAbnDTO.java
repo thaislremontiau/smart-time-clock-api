@@ -1,10 +1,13 @@
+
 package api.dtos;
 
-import org.hibernate.validator.constraints.Length;
-import org.hibernate.validator.constraints.br.CPF;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
+import api.validation.ValidABN;
 import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 public class RegisterNewAbnDTO {
 
@@ -27,8 +30,8 @@ public class RegisterNewAbnDTO {
         this.id = id;
     }
 
-    @NotEmpty(message = "Name cannot be empty.")
-    @Length(min = 3, max = 200, message = "Name should contain between 3 and 200 characters.")
+    @NotBlank(message = "Name cannot be empty.")
+    @Size(min = 3, max = 200, message = "Name must contain between 3 and 200 characters.")
     public String getName() {
         return name;
     }
@@ -37,9 +40,9 @@ public class RegisterNewAbnDTO {
         this.name = name;
     }
 
-    @NotEmpty(message = "Email cannot be empty.")
-    @Length(min = 5, max = 200, message = "Email should contain between 5 and 200 characters.")
-    @Email(message = "Email invalid.")
+    @NotBlank(message = "Email cannot be empty.")
+    @Size(min = 5, max = 200, message = "Email must contain between 5 and 200 characters.")
+    @Email(message = "Invalid email address.")
     public String getEmail() {
         return email;
     }
@@ -48,7 +51,9 @@ public class RegisterNewAbnDTO {
         this.email = email;
     }
 
-    @NotEmpty(message = "Password cannot be empty.")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @NotBlank(message = "Password cannot be empty.")
+    @Size(min = 8, max = 64, message = "Password must contain between 8 and 64 characters.")
     public String getPassword() {
         return password;
     }
@@ -57,8 +62,8 @@ public class RegisterNewAbnDTO {
         this.password = password;
     }
 
-    @NotEmpty(message = "Identification cannot be empty.")
-    @CPF(message = "Invalid Identification.")
+    @NotBlank(message = "Identification cannot be empty.")
+    @Pattern(regexp = "^[A-Za-z0-9]{3,20}$", message = "Identification must contain between 3 and 20 alphanumeric characters.")
     public String getPersonId() {
         return personId;
     }
@@ -67,8 +72,8 @@ public class RegisterNewAbnDTO {
         this.personId = personId;
     }
 
-    @NotEmpty(message = "Company name cannot be empty.")
-    @Length(min = 5, max = 200, message = "Company name should contain between 5 and 200 characters.")
+    @NotBlank(message = "Company name cannot be empty.")
+    @Size(min = 2, max = 200, message = "Company name must contain between 2 and 200 characters.")
     public String getCompanyName() {
         return companyName;
     }
@@ -77,8 +82,8 @@ public class RegisterNewAbnDTO {
         this.companyName = companyName;
     }
 
-    @NotEmpty(message = "ABN cannot be empty.")
-    @Length(min = 11, max = 14, message = "ABN should contain between 11 and 14 characters.")
+    @NotBlank(message = "ABN cannot be empty.")
+    @ValidABN(message = "Invalid Australian Business Number.")
     public String getAbn() {
         return abn;
     }
@@ -89,8 +94,6 @@ public class RegisterNewAbnDTO {
 
     @Override
     public String toString() {
-        return "CadastroPJDto [id=" + id + ", name=" + name + ", email=" + email + ", password=" + password
-                + ", personId=" + personId
-                + ", companyName=" + companyName + ", abn=" + abn + "]";
+        return "RegisterNewAbnDTO [id=" + id + "]";
     }
 }
