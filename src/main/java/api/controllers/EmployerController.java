@@ -17,15 +17,15 @@ import api.response.Responsee;
 import api.services.EmployerService;
 
 @RestController
-@RequestMapping("/api/company")
+@RequestMapping("/api/employer")
 @CrossOrigin(origins = "*")
-public class CompanyController {
+public class EmployerController {
 
-    private static final Logger log = LoggerFactory.getLogger(CompanyController.class);
+    private static final Logger log = LoggerFactory.getLogger(EmployerController.class);
 
     private final EmployerService employerService;
 
-    public CompanyController(EmployerService employerService) {
+    public EmployerController(EmployerService employerService) {
         this.employerService = employerService;
     }
 
